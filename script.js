@@ -9,11 +9,8 @@ function getComputerChoice() {
     };
 }
 
-function getHumanChoice() {
-    return prompt('Enter your choice');
-}
-
-function playGame() {
+const results = document.querySelector('#results');
+const score = document.createElement('p');
 
 let humanScore = 0;
 let computerScore = 0;
@@ -24,36 +21,35 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === 'scissors' && computerChoice === 'paper') ||
         (humanChoice === 'rock' && computerChoice === 'scissors')) {
         humanScore++;
-        console.log(`You won this round! ${humanChoice} beats ${computerChoice}.`)
+        results.textContent = `You won this round! ${humanChoice} beats ${computerChoice}.`;
     } else if (humanChoice === computerChoice) {
-        console.log(`This round is a draw! You both picked ${humanChoice}.`)
+        results.textContent = `This round is a draw! You both picked ${humanChoice}.`;
     } else {
         computerScore++;
-        console.log(`You lost this round! ${computerChoice} beats ${humanChoice}.`)
+        results.textContent = `You lost this round! ${computerChoice} beats ${humanChoice}.`;
     }
 }
 
-function displayRound() {
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-playRound(humanSelection, computerSelection);
-console.log(`Current score is: ${humanScore} | ${computerScore}`);
-}
+let rounds = 0;
 
-displayRound();
-displayRound();
-displayRound();
-displayRound();
-displayRound();
-
-if (humanScore > computerScore) {
-    console.log(`You won the game! You were ahead of computer by ${humanScore - computerScore} rounds.`);
-} else if (humanScore === computerScore) {
-    console.log('This game is a draw! your score is even.')
-} else {
-    console.log(`You lost the game! You were behind the computer by ${computerScore - humanScore} rounds.`)
-}
-
-}
-
-playGame();
+const btns = document.querySelectorAll('button');
+btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        if (rounds < 5) {
+            playRound(btn.value, getComputerChoice());
+            score.textContent = `Current score is: You: ${humanScore} | Computer: ${computerScore}. You played ${rounds} rounds.`;
+            results.appendChild(score);
+            rounds++; 
+        } else {
+            score.textContent = `Game over! Final score is: You: ${humanScore} | Computer: ${computerScore}.`;
+            if (humanScore > computerScore) {
+                results.textContent = `You won the game! You were ahead of computer by ${humanScore - computerScore} rounds.`
+            } else if (humanScore === computerScore) {
+                results.textContent = 'This game is a draw! your score is even.'
+            } else {
+                results.textContent = `You lost the game! You were behind the computer by ${computerScore - humanScore} rounds.`
+            }
+            results.appendChild(score);
+        }
+    })
+})
